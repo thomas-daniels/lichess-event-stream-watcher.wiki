@@ -1,8 +1,8 @@
 To give the bot a command, your Slack message must be a ping followed by any of these commands:
 
 * `status` - tells you if the bot is online or not.
-* `upgrade` - pulls new updates from the repository and restarts the bot.
-* `restart` - restarts the bot.
+* `upgrade` - (currently broken) pulls new updates from the repository and restarts the bot.
+* `restart` - (currently broken) restarts the bot.
 * `signup rules list` - lists all current signup rules.
 * `signup rules show <name>` - displays information about the rule `<name>`.
 * `signup rules remove <name>` - removes rule `<name>`
@@ -17,6 +17,7 @@ To give the bot a command, your Slack message must be a ping followed by any of 
   - `username contains <substring>` (case-insensitive)
   - `username regex <regex>`
   - `useragent length-lte <length: integer>` (user agent length <= a given number)
+  - `lua \`<lua code that evaluates to a boolean>\`` (mind the backticks! scroll down for further explanation)
 
   `<actions>` has the form `action1+action2+...` and these are valid actions:
 
@@ -27,5 +28,18 @@ To give the bot a command, your Slack message must be a ping followed by any of 
   - `close`
   - `panic` (enables Chat Panic)
   - `notify` (posts a message in Slack)
+
+## Lua
+
+Your Lua code can make use of the `user` object that has the following methods: `name`, `email`, `ip`, `ua` and `fp`. Call like this: `user:ip()`. All methods return a string. If no fingerprint is provided, `fp()` returns `<NO PRINT>`
+
+Example command using Lua:
+
+```
+signup rules add lua-rule if lua `string.find(user:name(), "a")` then notify
+```
+The above rule notifies Slack for every username that contains `a`.
+
+That's just a simple example; you can put any valid Lua code in it. That means you can use it to combine conditions (for example "name contains ... AND IP starts with ..."). Also Lua patterns will often be useful for signup rules: http://lua-users.org/wiki/PatternsTutorial
 
 Need anything that's not available? Ping me on Slack and I'll look into adding it.
