@@ -17,7 +17,7 @@ To give the bot a command, your Slack message must be a ping followed by any of 
   - `username contains <substring>` (case-insensitive)
   - `username regex <regex>`
   - `useragent length-lte <length: integer>` (user agent length <= a given number)
-  - `lua \`<lua code that evaluates to a boolean>\`` (mind the backticks! scroll down for further explanation)
+  - `lua ``<lua code that evaluates to a boolean>``` (mind the backticks! scroll down for further explanation)
 
   `<actions>` has the form `action1+action2+...` and these are valid actions:
 
