@@ -14,6 +14,7 @@ To give the bot a command, your Slack message must be a ping followed by any of 
   - `ip equals <ip>`
   - `print equals <print>`
   - `email contains <substring>` (case-insensitive)
+  - `email regex <regex>`
   - `username contains <substring>` (case-insensitive)
   - `username regex <regex>`
   - `useragent length-lte <length: integer>` (user agent length <= a given number)
