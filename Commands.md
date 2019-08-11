@@ -8,6 +8,8 @@ To give the bot a command, your Slack message must be a ping followed by any of 
 * `signup rules remove <name>` - removes rule `<name>`
 * `signup rules add <name> if <condition> then <actions>`
   Creates a new rule `<name>`. When a user signs up, if `<condition>` is true then `<actions>` will be taken.
+* `signup rules add <name> if_susp_ip <condition> then <actions>`
+  Same as previous one, but only if lichess finds the user's IP to be suspicious (proxies, blacklists, etc)
 
   `<condition>` can be any of these:
 
