@@ -12,7 +12,7 @@ To give the bot a command, your Slack message must be a ping followed by any of 
   `<condition>` can be any of these:
 
   - `ip equals <ip>`
-  - `print equals <print>`
+  - ~`print equals <print>`~ Use lichess print ban instead
   - `email contains <substring>` (case-insensitive)
   - `email regex <regex>`
   - `username contains <substring>` (case-insensitive)
