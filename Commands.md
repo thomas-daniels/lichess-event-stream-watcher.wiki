@@ -32,6 +32,7 @@ To give the bot a command, your Slack message must be a ping followed by any of 
   - `boost`
   - `ipban`
   - `close`
+  - `alt` (automatically includes `close`, just like the Alt button)
   - `panic` (enables Chat Panic)
   - `notify` (posts a message in Slack)
 
