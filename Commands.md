@@ -6,8 +6,9 @@ To give the bot a command, your Zulip message must be a ping followed by any of 
 * `signup rules list` - lists all current signup rules.
 * `signup rules show <name>` - displays information about the rule `<name>`.
 * `signup rules remove <name>` - removes rule `<name>`
-* `signup rules add <name> if <condition> then <actions>`
-  Creates a new rule `<name>`. When a user signs up, if `<condition>` is true then `<actions>` will be taken.
+* `signup rules renew <name> <duration>` - renews rule `<name>` for `<duratio>`, overwriting existing expiry date (if any).
+* `signup rules add <name> if <condition> then <actions> [noexpiry]`
+  Creates a new rule `<name>`. When a user signs up, if `<condition>` is true then `<actions>` will be taken. Optionally include `noexpiry` flag to prevent rule from expiring after six months.
 * `signup rules add <name> if_susp_ip <condition> then <actions>`
   Same as previous one, but only if lichess finds the user's IP to be suspicious (proxies, blacklists, etc)
 
